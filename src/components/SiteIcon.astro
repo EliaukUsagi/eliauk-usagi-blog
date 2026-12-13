@@ -1,7 +1,20 @@
 ---
-type Props = { name: 'github' | 'arrow' | 'external' | 'mail' | 'close'; class?: string };
+type Props = { name: 'github' | 'arrow' | 'external' | 'mail' | 'close' | 'qrcode'; class?: string };
 const { name, class: className = 'size-4' } = Astro.props;
 ---
+
+{name === 'qrcode' && (
+	<svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+		<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2" />
+		<rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2" />
+		<rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2" />
+		<path
+			d="M14 14h2.5v2.5H14zM18.5 14h2v2M14 18.5h2v2M18 18h2.5v2.5H18z"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		/>
+	</svg>
+)}
 
 {name === 'github' && (
 	<svg class={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

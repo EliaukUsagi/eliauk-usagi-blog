@@ -7,6 +7,10 @@ order: 1
 year: '2026'
 status: v1.0.0
 stack: [微信小程序, TypeScript, 微信云开发, 云函数, COS / CDN, Jest, Playwright]
+qrcode:
+  image: kuailaiganfan
+  label: 微信扫码体验
+  tip: 微信扫一扫，打开小程序
 highlights:
   - 大家挑、主厨定：支持 2–6 人饭桌与双人桌，随时认领主厨、按表态定菜单
   - 280 道家常菜与自家菜组，定板后自动汇总单顿备料并一键复制

@@ -1,11 +1,14 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteIcon from '@/components/SiteIcon.astro';
 import WindowFrame from '@/components/WindowFrame.astro';
 import Lightbox from '@/components/Lightbox.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
+import QrCodeModal from '@/components/QrCodeModal.astro';
 import { getShotGroups } from '@/lib/projectShots';
+import { getQrCode } from '@/lib/projectQr';
 
 export async function getStaticPaths() {
 	const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -26,7 +29,8 @@ const { Content } = await render(project);
 const groups = getShotGroups(data.shots);
 const [hero, ...rest] = groups.flatMap((g) => g.shots);
 const series = data.series ? siblings.filter((p) => p.data.series === data.series) : [];
-const hasLinks = Boolean(data.repo || data.release);
+const qr = data.qrcode ? getQrCode(data.qrcode.image) : undefined;
+const hasLinks = Boolean(data.repo || data.release || qr);
 ---
 
 <BaseLayout title={data.title} description={data.summary} og={`/og/projects/${project.id}.png`}>
@@ -63,6 +67,15 @@ const hasLinks = Boolean(data.repo || data.release);
 			{hasLinks && (
 				<div class="rise flex items-end text-sm lg:col-span-3 lg:justify-end" style="--d:4">
 					<div class="flex flex-wrap gap-3">
+						{qr && (
+							<QrCodeModal
+								src={qr}
+								title={data.title}
+								label={data.qrcode?.label ?? '微信扫码体验'}
+								tip={data.qrcode?.tip}
+								variant="button"
+							/>
+						)}
 						{data.repo && (
 							<a href={data.repo} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
 								<SiteIcon name="github" class="size-4" />
@@ -99,6 +112,31 @@ const hasLinks = Boolean(data.repo || data.release);
 							<li class="chip">{tech}</li>
 						))}
 					</ul>
+
+					{qr && (
+						<div class="mt-10 rounded-2xl border border-line bg-card p-5">
+							<p class="label-cn mb-4">{data.qrcode?.label ?? '微信扫码体验'}</p>
+							<div class="flex items-center gap-4">
+								<div class="shrink-0 rounded-xl bg-white p-2 shadow-xs">
+									<Image
+										src={qr}
+										alt={`${data.title} 微信小程序码`}
+										widths={[258, 430, 640]}
+										sizes="112px"
+										quality={95}
+										loading="lazy"
+										class="block size-28 rounded-lg"
+									/>
+								</div>
+								<div class="min-w-0">
+									<p class="text-sm font-medium text-fg">{data.title}</p>
+									<p class="mt-1.5 text-xs leading-relaxed text-mute">
+										{data.qrcode?.tip ?? '打开微信扫一扫，立即体验小程序'}
+									</p>
+								</div>
+							</div>
+						</div>
+					)}
 
 					{data.highlights.length > 0 && (
 						<>

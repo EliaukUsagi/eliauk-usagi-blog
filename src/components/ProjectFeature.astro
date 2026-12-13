@@ -3,11 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 import SiteIcon from '@/components/SiteIcon.astro';
 import WindowFrame from '@/components/WindowFrame.astro';
 import ShotCarousel from '@/components/ShotCarousel.astro';
+import QrCodeModal from '@/components/QrCodeModal.astro';
 import { getShotGroups } from '@/lib/projectShots';
+import { getQrCode } from '@/lib/projectQr';
 
 type Props = { project: CollectionEntry<'projects'>; index: number };
 const { project, index } = Astro.props;
 const { data } = project;
+const qr = data.qrcode ? getQrCode(data.qrcode.image) : undefined;
 // 首页轮播最多取 6 张，跨分组按顺序排列
 const shots = getShotGroups(data.shots)
 	.flatMap((group) => group.shots)
@@ -65,6 +68,15 @@ const lift = 'transition duration-hover ease-out-expo group-hover:-translate-y-1
 					class="size-3.5 transition-transform duration-hover ease-out-expo group-hover/btn:translate-x-0.5"
 				/>
 			</a>
+			{qr && (
+				<QrCodeModal
+					src={qr}
+					title={data.title}
+					label={data.qrcode?.label ?? '微信扫码'}
+					tip={data.qrcode?.tip}
+					variant="link"
+				/>
+			)}
 			{data.repo && (
 				<a
 					href={data.repo}

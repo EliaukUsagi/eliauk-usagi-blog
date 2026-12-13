@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SiteIcon from '@/components/SiteIcon.astro';
+
+type Props = {
+	src: ImageMetadata;
+	title: string;
+	label?: string;
+	tip?: string;
+	variant?: 'link' | 'button';
+};
+
+const { src, title, label = '微信扫码', tip = `微信扫一扫，体验「${title}」`, variant = 'link' } = Astro.props;
+---
+
+<span class="qr-trigger-wrap inline-flex" data-qr-wrap>
+	<button
+		type="button"
+		data-qr-open
+		class:list={[
+			variant === 'button'
+				? 'btn btn-primary btn-sm cursor-pointer'
+				: 'inline-flex cursor-pointer items-center gap-1.5 text-mute transition-colors hover:text-fg',
+		]}
+	>
+		<SiteIcon name="qrcode" class={variant === 'button' ? 'size-4' : 'size-3.5'} />
+		{label}
+	</button>
+
+	<dialog data-qr-dialog class="qr-dialog" aria-label={`${title} 小程序码`}>
+		<div class="qr-panel">
+			<button type="button" data-qr-close class="qr-close" aria-label="关闭">
+				<SiteIcon name="close" class="size-4" />
+			</button>
+			<div class="qr-frame">
+				<Image
+					src={src}
+					alt={`${title} 微信小程序码`}
+					widths={[430, 640, 860]}
+					sizes="240px"
+					quality={95}
+					loading="lazy"
+					class="block size-60 rounded-xl"
+				/>
+			</div>
+			<p class="display mt-5 text-lg text-fg">{title}</p>
+			<p class="mt-1.5 text-center text-xs leading-relaxed text-mute">{tip}</p>
+		</div>
+	</dialog>
+</span>
+
+<style>
+	.qr-dialog {
+		margin: auto;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		overflow: visible;
+		color: var(--fg);
+	}
+
+	.qr-dialog::backdrop {
+		background: rgb(12 11 10 / 0.35);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+	}
+
+	.qr-panel {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: min(20rem, calc(100vw - 2rem));
+		padding: 2.75rem 1.75rem 1.75rem;
+		border-radius: 1.5rem;
+		border: 1px solid var(--line-strong);
+		background: var(--card);
+		box-shadow: var(--shadow-frame);
+	}
+
+	.qr-dialog[open] .qr-panel {
+		animation: qr-in var(--dur-base) var(--ease-out-expo);
+	}
+
+	/* 始终保留纯白静区，暗色主题下也能稳定一秒扫码 */
+	.qr-frame {
+		padding: 0.75rem;
+		border-radius: 1.125rem;
+		background: #ffffff;
+		box-shadow: 0 2px 12px rgb(28 26 23 / 0.06);
+	}
+
+	.qr-close {
+		position: absolute;
+		top: 0.875rem;
+		right: 0.875rem;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 9999px;
+		color: var(--mute);
+		cursor: pointer;
+		transition:
+			background-color var(--dur-fast) ease,
+			color var(--dur-fast) ease;
+	}
+
+	.qr-close:hover {
+		background: var(--wash-strong);
+		color: var(--fg);
+	}
+
+	:global(html:has(.qr-dialog[open])) {
+		overflow: hidden;
+	}
+
+	@keyframes qr-in {
+		from {
+			opacity: 0;
+			transform: scale(0.95) translateY(6px);
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-qr-wrap]').forEach((wrap) => {
+		const open = wrap.querySelector<HTMLButtonElement>('[data-qr-open]');
+		const dialog = wrap.querySelector<HTMLDialogElement>('[data-qr-dialog]');
+		const close = wrap.querySelector<HTMLButtonElement>('[data-qr-close]');
+		if (!open || !dialog) return;
+
+		open.addEventListener('click', () => dialog.showModal());
+		close?.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+	});
+</script>

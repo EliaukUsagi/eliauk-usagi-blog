@@ -17,6 +17,13 @@ const projects = defineCollection({
 		highlights: z.array(z.string()).default([]),
 		repo: z.string().optional(),
 		release: z.string().optional(),
+		qrcode: z
+			.object({
+				image: z.string(),
+				label: z.string().default('微信扫码体验'),
+				tip: z.string().optional(),
+			})
+			.optional(),
 		series: z.string().optional(),
 	}),
 });
