@@ -21,7 +21,9 @@ const titleClass = size === 'lg' ? 'text-4xl md:text-5xl' : 'text-3xl md:text-4x
 			{title}
 		</h2>
 	</div>
-	<div class="reveal shrink-0 pb-1" style="--d:2">
-		<slot />
-	</div>
+	{Astro.slots.has('default') && (
+		<div class="reveal shrink-0 pb-1" style="--d:2">
+			<slot />
+		</div>
+	)}
 </div>

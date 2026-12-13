@@ -1,9 +1,9 @@
 ---
 title: Eliauk 音乐 · 第一版
 subtitle: Electron + React 仿 QQ 音乐桌面应用
-summary: 播放器的起点：用 Electron + React 仿照 QQ 音乐做的桌面应用，实现了播放控制、歌单管理、歌词与可自定义的频谱图。很多想法后来在 Tauri 版里重新实现了一遍。
+summary: 用 Electron + React 仿照 QQ 音乐做的桌面播放器，实现了播放控制、歌单管理、歌词与自定义频谱图，也是第二版重写的起点。
 shots: eliauk-music-electron
-order: 3
+order: 4
 year: '2024'
 status: 已归档
 stack: [Electron, React, TypeScript, Redux, Sass, Webpack]

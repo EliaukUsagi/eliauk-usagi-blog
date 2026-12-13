@@ -76,9 +76,9 @@ const fits = (shot: Shot) => Math.abs(ratio(shot) - frame) / frame < 0.03;
 				<ShotImage
 					shot={shot}
 					alt={`${title}：${shot.caption}`}
-					widths={[480, 720, 1080, 1440]}
-					sizes="(min-width: 1024px) 39rem, calc(100vw - 3rem)"
-					quality={80}
+					widths={[720, 1080, 1440, 1920, 2400]}
+					sizes="(min-width: 1024px) 42rem, calc(100vw - 3rem)"
+					quality={92}
 					loading={i === 0 ? 'eager' : 'lazy'}
 					decoding="async"
 					class:list={[

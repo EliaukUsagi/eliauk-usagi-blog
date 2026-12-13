@@ -26,6 +26,7 @@ const { Content } = await render(project);
 const groups = getShotGroups(data.shots);
 const [hero, ...rest] = groups.flatMap((g) => g.shots);
 const series = data.series ? siblings.filter((p) => p.data.series === data.series) : [];
+const hasLinks = Boolean(data.repo || data.release);
 ---
 
 <BaseLayout title={data.title} description={data.summary} og={`/og/projects/${project.id}.png`}>
@@ -42,8 +43,8 @@ const series = data.series ? siblings.filter((p) => p.data.series === data.serie
 			全部作品
 		</a>
 
-		<header class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-			<div class="lg:col-span-8">
+		<header class:list={[hasLinks && 'grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end']}>
+			<div class:list={[hasLinks && 'lg:col-span-9']}>
 				<div class="rise flex flex-wrap items-center gap-x-4 gap-y-2 text-xs" style="--d:1">
 					<span class:list={['status', data.status === '已归档' && 'is-archived']}>{data.status}</span>
 					<span class="font-mono text-mute">{data.year}</span>
@@ -55,12 +56,12 @@ const series = data.series ? siblings.filter((p) => p.data.series === data.serie
 				<h1 class="rise display mt-4 text-5xl leading-display text-fg md:text-7xl" style="--d:2">
 					{data.title}
 				</h1>
-				<p class="rise mt-6 max-w-2xl text-lg leading-body text-mute" style="--d:3">
+				<p class="rise mt-6 text-lg leading-body text-mute" style="--d:3">
 					{data.summary}
 				</p>
 			</div>
-			<div class="rise flex items-end text-sm lg:col-span-4 lg:justify-end" style="--d:4">
-				{(data.repo || data.release) && (
+			{hasLinks && (
+				<div class="rise flex items-end text-sm lg:col-span-3 lg:justify-end" style="--d:4">
 					<div class="flex flex-wrap gap-3">
 						{data.repo && (
 							<a href={data.repo} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -74,8 +75,8 @@ const series = data.series ? siblings.filter((p) => p.data.series === data.serie
 							</a>
 						)}
 					</div>
-				)}
-			</div>
+				</div>
+			)}
 		</header>
 
 		<div class="rise mt-16" style="--d:5">

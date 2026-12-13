@@ -62,8 +62,9 @@ const mediaProps =
 			<ShotImage
 				shot={shot}
 				alt={`${title}：${shot.caption}`}
-				widths={[480, 720, 1080, 1440, 2048]}
+				widths={[720, 1080, 1440, 1920, 2400]}
 				sizes={sizes}
+				quality={92}
 				loading={eager ? 'eager' : 'lazy'}
 				class="block h-auto w-full"
 			/>

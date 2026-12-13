@@ -36,13 +36,13 @@ const lift = 'transition duration-hover ease-out-expo group-hover:-translate-y-1
 		<p class="reveal mt-3 text-body font-medium text-soft" style="--d:2">
 			{data.subtitle}
 		</p>
-		<p class="reveal mt-5 max-w-[34rem] text-body leading-body text-mute" style="--d:3">
+		<p class="reveal mt-5 text-body leading-body text-mute" style="--d:3">
 			{data.summary}
 		</p>
 
 		{/* 技术栈用分隔列表而非整排胶囊，长栈不至于换成三四行抢走标题的视觉重心 */}
 		<ul
-			class="reveal mt-7 flex max-w-[34rem] flex-wrap items-center gap-y-1.5 border-t border-line pt-5 text-caption text-soft"
+			class="reveal mt-7 flex flex-wrap items-center gap-y-1.5 border-t border-line pt-5 text-caption text-soft"
 			style="--d:4"
 		>
 			{data.stack.map((tech, i) => (

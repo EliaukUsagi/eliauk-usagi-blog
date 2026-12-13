@@ -106,7 +106,12 @@ export async function createMoonRenderer(canvas: HTMLCanvasElement, textureSrc: 
 		await yieldToMain();
 	}
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-		console.warn('[moon] 着色器编译或链接失败：', gl.getShaderInfoLog(vs), gl.getShaderInfoLog(fs), gl.getProgramInfoLog(program));
+		console.warn(
+			'[moon] 着色器编译或链接失败：',
+			gl.getShaderInfoLog(vs),
+			gl.getShaderInfoLog(fs),
+			gl.getProgramInfoLog(program),
+		);
 		return null;
 	}
 	gl.useProgram(program);

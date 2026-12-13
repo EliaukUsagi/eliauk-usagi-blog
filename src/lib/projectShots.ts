@@ -27,7 +27,11 @@ export function getShotGroups(dir: string): ShotGroup[] {
 		const parts = path.slice(prefix.length).split('/');
 		const group = parts.length > 1 ? parts[0] : '';
 		const list = groups.get(group) ?? [];
-		list.push({ src: files[path], dark: darks.get(stripExt(path)), caption: stripOrder(stripExt(parts[parts.length - 1])) });
+		list.push({
+			src: files[path],
+			dark: darks.get(stripExt(path)),
+			caption: stripOrder(stripExt(parts[parts.length - 1])),
+		});
 		groups.set(group, list);
 	}
 

@@ -10,15 +10,16 @@ import { site } from '@/site.config';
 
 // 只记录方向的转变，不标年份：每一步都由当时想弄明白的问题引出，并非按时间规划
 const path = [
-	{ title: '网页', desc: '从 HTML / CSS 写起，后来是 Vue 与 React 的组件化。' },
-	{ title: '桌面', desc: '想让界面跑在桌面上，用 Electron 做了第一版播放器。' },
-	{ title: 'Rust · Tauri', desc: '为了更小的体积和完整的原生能力，用 Tauri 2 重写。' },
-	{ title: '服务端', desc: '想弄清数据从哪里来，写起 FastAPI 与 PostgreSQL。' },
-	{ title: 'AI 应用', desc: '和大模型一起写代码，也在做带引用回答的 RAG 系统。' },
+	{ title: '网页', desc: '从 HTML / CSS 到 Vue 与 React 组件化。' },
+	{ title: '桌面', desc: '用 Electron 做了第一版音乐播放器。' },
+	{ title: 'Rust · Tauri', desc: '追求更小体积与原生能力，用 Tauri 2 重写。' },
+	{ title: '服务端', desc: '弄清数据来路，写起 FastAPI 与 PostgreSQL。' },
+	{ title: 'AI 应用', desc: '和 AI 结对写代码，做带引用的知识库 Agent。' },
+	{ title: '小程序', desc: '回到生活小事，用原生 TS 和云开发做顺手工具。' },
 ];
 
 // 文案整体放进表达式：模板里的中文长句会被格式化工具折行，换行会渲染成多余空格
-const intro = `${site.role}。这条路没有提前规划，每一步都源于一个想弄明白的问题：怎样让界面跑在桌面上、怎样把体积做得更小、数据从哪里来。`;
+const intro = `${site.role}。每一步都没提前规划，只是顺着当时想弄明白的问题往下做：桌面应用、服务端、大模型与小程序。`;
 
 const habits = [
 	{ title: '先读再写', desc: '动手之前先读文档和源码，弄清边界与约束，再决定怎么做。' },
@@ -27,11 +28,11 @@ const habits = [
 ];
 
 const skills = [
-	{ area: 'AI 应用', items: ['RAG', 'Agent 工作流', 'Prompt 工程', '向量检索 / 重排', '评测与可观测'] },
-	{ area: '前端', items: ['Vue 3', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Naive UI / Ant Design'] },
-	{ area: '桌面', items: ['Tauri 2', 'Rust', 'Electron', 'Web Audio'] },
+	{ area: 'AI 应用', items: ['RAG', 'LangGraph', 'MCP', '向量检索 / 重排', '评测与可观测'] },
+	{ area: '前端', items: ['Vue 3', 'React', 'Astro', 'TypeScript', 'Tailwind CSS', 'Naive UI'] },
+	{ area: '桌面与小程序', items: ['Tauri 2', 'Rust', '微信小程序', '微信云开发', 'Web Audio'] },
 	{ area: '服务端', items: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Node.js'] },
-	{ area: '工程化', items: ['pnpm workspace', 'Turborepo', 'ESLint / Prettier', 'Vitest / Pytest', 'Docker / Nginx'] },
+	{ area: '工程化', items: ['pnpm workspace', 'ESLint / Prettier', 'Jest / Vitest', 'Playwright', 'Docker / Nginx'] },
 ];
 ---
 
@@ -53,9 +54,9 @@ const skills = [
 					<span class="mx-1 h-3 w-px bg-line-strong"></span>
 					合起来，就是「快乐的 Usagi」
 				</p>
-				<div class="rise mt-8 max-w-xl space-y-4 text-lead leading-reading text-soft" style="--d:3">
+				<div class="rise mt-8 space-y-4 text-lead leading-reading text-soft" style="--d:3">
 					<p>{intro}</p>
-					<p class="text-mute">这里的作品和随笔，是这些过程的记录，难免有不成熟的地方，欢迎指正。</p>
+					<p class="text-mute">这里的作品与随笔记录了这些过程，欢迎指正。</p>
 				</div>
 				<div class="rise mt-10 flex flex-wrap items-center gap-3" style="--d:4">
 					<a href={site.github} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -94,9 +95,9 @@ const skills = [
 
 	<section class="mx-auto max-w-6xl px-6 section-gap">
 		<SectionHead en="Path" label="一路走来" title="顺着好奇心，一路往下走" variant="slash" size="md" />
-		<ol class="path relative grid grid-cols-1 gap-10 md:grid-cols-5 md:gap-6">
+		<ol class="path relative grid grid-cols-1 gap-8 lg:grid-cols-6 lg:gap-5">
 			{path.map((step, i) => (
-				<li class="reveal relative pl-8 md:pt-10 md:pl-0" style={`--d:${i}`}>
+				<li class="reveal relative pl-8 lg:pt-10 lg:pl-0" style={`--d:${i}`}>
 					<span class="path-node" aria-hidden="true" data-last={i === path.length - 1 ? '' : undefined}></span>
 					<h3 class="text-lg font-semibold text-fg">{step.title}</h3>
 					<p class="mt-2 text-sm leading-body text-mute">{step.desc}</p>
@@ -265,7 +266,7 @@ const skills = [
 		box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 	}
 
-	@media (min-width: 768px) {
+	@media (min-width: 1024px) {
 		.path::before {
 			top: 0.3125rem;
 			bottom: auto;

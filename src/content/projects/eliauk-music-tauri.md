@@ -1,9 +1,9 @@
 ---
 title: Eliauk 音乐 · 第二版
 subtitle: Tauri 2 + Rust 重构的桌面音乐播放器
-summary: 第一版 Electron 播放器的重写。界面层继续用 Web 技术，系统交互交给 Rust：安装包更小、内存占用更低，也补上了全屏歌词、频谱可视化、mini 播放器和系统媒体中心等桌面能力，支持 Windows 与 macOS。
+summary: 第一版 Electron 播放器的 Rust 重写。安装包更小、内存更低，补齐了全屏歌词、频谱可视化、mini 窗口与系统媒体中心，支持 Windows 与 macOS。
 shots: eliauk-music-tauri
-order: 2
+order: 3
 year: '2026'
 status: v1.0.0
 stack: [Tauri 2, Rust, Vue 3, TypeScript, Vite, Pinia, Naive UI, Tailwind CSS v4]

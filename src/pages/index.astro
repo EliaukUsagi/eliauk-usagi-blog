@@ -12,9 +12,9 @@ import { site } from '@/site.config';
 
 const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 // 首页只放精选，完整清单在 /projects
-const projects = allProjects.slice(0, 2);
+const projects = allProjects.slice(0, 3);
 // 介绍文案整体放在表达式里：模板中的中文长句会被格式化工具折行，换行会渲染成多余空格
-const intro = `一名${site.role}。从前端起步，做过桌面应用和服务端，现在主要做大模型应用：让检索与问答稳定地跑在真实数据上。`;
+const intro = `一名${site.role}。从前端起步，做过桌面应用、服务端和微信小程序，现在主要做大模型应用和日常小工具。`;
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(sortByDate).slice(0, 4);
 ---
 
@@ -35,7 +35,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(sor
 				</span>
 			</h1>
 
-			<p class="rise mt-8 max-w-xl text-lg leading-body text-mute" style="--d:4">
+			<p class="rise mt-8 text-lg leading-body text-mute" style="--d:4">
 				你好，我是 <span class="text-fg">{site.author}</span>，{intro}
 			</p>
 

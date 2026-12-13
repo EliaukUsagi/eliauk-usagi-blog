@@ -9,13 +9,9 @@ import { repoUrl, repos, site } from '@/site.config';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="作品" description="Eliauk 的个人作品：桌面应用、知识系统与工程实践。">
+<BaseLayout title="作品" description="Eliauk 的个人作品：微信小程序、知识库 Agent、桌面应用与工程实践。">
 	<section class="mx-auto max-w-6xl px-6 pt-36 md:pt-40">
-		<PageHead
-			en="Selected Works"
-			title="作品"
-			desc="有的是从零开始的尝试，有的是推倒重来的第二版。每个作品都附上了当时的思路、取舍和还没解决的问题。"
-		/>
+		<PageHead en="Selected Works" title="作品" desc="有从零开始的尝试，也有推倒重来的第二版，附带当时的思路与取舍。" />
 
 		{/* 索引：先给全貌（年份、状态），再逐个展开；首页只放精选，这里是完整清单 */}
 		<ol class="rise mt-14 border-t border-line" style="--d:3" aria-label="作品索引">
